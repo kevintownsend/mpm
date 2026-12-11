@@ -1,7 +1,7 @@
-module xor_memory #(
-  parameter WIDTH = 8,
-  parameter DEPTH = 256,
-  parameter PORTS = 2
+module xor_distributed_memory_pipelined #(
+  parameter WIDTH = 32,
+  parameter DEPTH = 512,
+  parameter PORTS = 8
 ) (
   input  logic                     clk,
   input  logic [$clog2(DEPTH)-1:0] addr[PORTS-1:0],
@@ -10,14 +10,15 @@ module xor_memory #(
   output logic [WIDTH-1:0]         q[PORTS-1:0]
 );
 
-  initial begin
-    if (PORTS < 2) begin
-      $fatal(1, "PORTS (%0d) must be at least 2", PORTS);
-    end
+  if (PORTS < 2) begin : gen_check_ports
+    $error("PORTS (%0d) must be at least 2", PORTS);
   end
-
-  logic [WIDTH-1:0] ram_output[PORTS-1:0][PORTS-1:0];
-  logic [WIDTH-1:0] partial_xor_input[PORTS-1:0];
+  if (DEPTH < 2) begin : gen_check_depth
+    $error("DEPTH (%0d) must be at least 2", DEPTH);
+  end
+  if (WIDTH < 1) begin : gen_check_width
+    $error("WIDTH (%0d) must be at least 1", WIDTH);
+  end
 
   logic [$clog2(DEPTH)-1:0] addr_buffered[PORTS-1:0];
   logic [WIDTH-1:0]         d_buffered[PORTS-1:0];
@@ -29,6 +30,19 @@ module xor_memory #(
     en_buffered <= en;
   end
 
+  logic [WIDTH-1:0] ram_output[PORTS-1:0][PORTS-1:0];
+  logic [WIDTH-1:0] ram_output_diag_buffered[PORTS-1:0];
+
+  logic [WIDTH-1:0] partial_xor_input[PORTS-1:0];
+  logic [WIDTH-1:0] partial_xor_input_buffered[PORTS-1:0];
+
+  always_ff @(posedge clk) begin
+    partial_xor_input_buffered <= partial_xor_input;
+    for (int i = 0; i < PORTS; i = i + 1) begin
+      ram_output_diag_buffered[i] <= ram_output[i][i];
+    end
+  end
+
   always_comb begin
     for (int i = 0; i < PORTS; i = i + 1) begin
       partial_xor_input[i] = '0;
@@ -37,7 +51,12 @@ module xor_memory #(
           partial_xor_input[i] = partial_xor_input[i] ^ ram_output[j][i];
         end
       end
-      q[i] = partial_xor_input[i] ^ ram_output[i][i];
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    for (int i = 0; i < PORTS; i = i + 1) begin
+      q[i] <= partial_xor_input_buffered[i] ^ ram_output_diag_buffered[i];
     end
   end
 
@@ -45,13 +64,13 @@ module xor_memory #(
   generate
     for (gi = 0; gi < PORTS; gi = gi + 1) begin : y_genblock
       for (gj = 0; gj < PORTS; gj = gj + 1) begin : x_genblock
-        simple_dual_port_memory_wrapper #(
+        simple_distributed_ram #(
           .WIDTH(WIDTH),
           .DEPTH(DEPTH)
         ) gen_ram (
           .clk(clk),
           .addr_d(addr_buffered[gi]),
-          .d(d_buffered[gi] ^ partial_xor_input[gi]),
+          .d(d_buffered[gi] ^ partial_xor_input_buffered[gi]),
           .en(en_buffered[gi]),
           .addr_q(addr[gj]),
           .q(ram_output[gi][gj])
@@ -60,4 +79,4 @@ module xor_memory #(
     end
   endgenerate
 
-endmodule // xor_memory
+endmodule  // xor_distributed_memory_pipelined

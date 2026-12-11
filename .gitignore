@@ -1,5 +1,12 @@
-# Verilator build outputs
+# Verilator & Python build/test outputs
 obj_dir/
+build/
+.venv/
+__pycache__/
+.pytest_cache/
+*.fst
+*.vcd
+fusesoc.conf
 
 # LaTeX build artifacts
 *.aux
@@ -22,10 +29,8 @@ obj_dir/
 *.bcf
 
 # Vivado generated files
-syn/syn.cache/
-syn/syn.hw/
-syn/syn.runs/
-syn/syn.sim/
+*.xpr
+syn/out/
 .Xil/
 *.jou
 *.str

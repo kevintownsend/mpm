@@ -1,7 +1,8 @@
 module xor_bram_memory_pipelined_syn #(
   parameter WIDTH = 32,
   parameter DEPTH = 1024,
-  parameter PORTS = 2
+  parameter PORTS = 2,
+  parameter bit USE_XPM = 0
 ) (
   input  logic clk,
   input  logic d,
@@ -28,7 +29,7 @@ module xor_bram_memory_pipelined_syn #(
 
     if (push) begin
       for (int i = 0; i < PORTS; i++) begin
-        xor_q_unrolled[(i+1)*WIDTH-1 -:WIDTH] <= xor_q[i];
+        xor_q_unrolled[(i+1)*WIDTH-1-:WIDTH] <= xor_q[i];
       end
     end else begin
       xor_q_unrolled[PORTS*WIDTH-1:1] <= xor_q_unrolled[PORTS*WIDTH-2:0];
@@ -47,7 +48,8 @@ module xor_bram_memory_pipelined_syn #(
   xor_bram_memory_pipelined #(
     .WIDTH(WIDTH),
     .DEPTH(DEPTH),
-    .PORTS(PORTS)
+    .PORTS(PORTS),
+    .USE_XPM(USE_XPM)
   ) dut (
     .clk(clk),
     .addr(addr),
@@ -56,4 +58,4 @@ module xor_bram_memory_pipelined_syn #(
     .q(xor_q)
   );
 
-endmodule // xor_bram_memory_pipelined_syn
+endmodule  // xor_bram_memory_pipelined_syn
