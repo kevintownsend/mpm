@@ -57,7 +57,7 @@ All top-level modules are parameterized by `WIDTH`, `DEPTH`, and `PORTS` (`PORTS
 - [`rtl/simple_dual_port_memory_xilinx.sv`](rtl/simple_dual_port_memory_xilinx.sv): Xilinx `xpm_memory_sdpram` wrapper selected via `USE_XPM=1` on BRAM XOR modules for Vivado flows.
 - [`rtl/simple_distributed_ram.sv`](rtl/simple_distributed_ram.sv): Synchronous write / combinational read distributed RAM primitive.
 - [`rtl/dual_port_memory.sv`](rtl/dual_port_memory.sv): True dual-port RAM primitive for LVT data banks.
-- [`syn/`](syn/): Scripted non-project Vivado flow ([`syn/synth.tcl`](syn/synth.tcl)), serialized shift-register I/O wrappers (`*_syn.sv`), legacy Vivado project ([`syn/syn.xpr`](syn/syn.xpr)), and synthesis documentation ([`syn/README.md`](syn/README.md)).
+- [`syn/`](syn/): Scripted non-project Vivado flow ([`syn/synth.tcl`](syn/synth.tcl)), serialized shift-register I/O wrappers (`*_syn.sv`), and synthesis documentation ([`syn/README.md`](syn/README.md)).
 
 ## Simulation & Linting
 
@@ -115,7 +115,7 @@ make synth_yosys
 
 ### Scripted Vivado Non-Project Synthesis
 
-Run reproducible out-of-context (OOC) Vivado synthesis via [`syn/synth.tcl`](syn/synth.tcl) without relying on the GUI project:
+Run reproducible out-of-context (OOC) Vivado synthesis via [`syn/synth.tcl`](syn/synth.tcl):
 
 ```sh
 make synth SYNTH_TOP=xor_bram_memory_pipelined SYNTH_PORTS=8 SYNTH_WIDTH=32 SYNTH_DEPTH=1024 USE_XPM=0

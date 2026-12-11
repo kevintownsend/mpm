@@ -25,7 +25,7 @@ YOSYS_TOPS := \
 
 RTL_SRCS := $(wildcard rtl/*.sv)
 PYTEST ?= $(if $(wildcard .venv/bin/pytest),.venv/bin/pytest,pytest)
-VIVADO ?= $(if $(wildcard /home/kevin/Xilinx/2025.1/Vivado/bin/vivado),/home/kevin/Xilinx/2025.1/Vivado/bin/vivado,vivado)
+VIVADO ?= $(if $(XILINX_VIVADO),$(XILINX_VIVADO)/bin/vivado,vivado)
 VERIBLE_LINT ?= verible-verilog-lint
 VERIBLE_FMT ?= verible-verilog-format
 SV2V ?= sv2v

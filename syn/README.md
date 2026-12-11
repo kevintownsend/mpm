@@ -1,10 +1,10 @@
 # Synthesis Workflows (`syn/`)
 
-This directory provides reproducible out-of-context (OOC) Vivado synthesis via a scripted non-project Tcl flow, serialized I/O wrappers for high-port-count designs, and the original Vivado GUI project.
+This directory provides reproducible out-of-context (OOC) Vivado synthesis via a scripted non-project Tcl flow and serialized I/O wrappers for high-port-count designs.
 
 ## Non-Project Vivado OOC Flow (`synth.tcl`)
 
-[`synth.tcl`](synth.tcl) elaborates and synthesizes any RTL module or synthesis wrapper from [`../rtl/mpm.f`](../rtl/mpm.f) in memory, applies an OOC clock constraint on `clk`, and emits utilization and timing reports without touching [`syn.xpr`](syn.xpr).
+[`synth.tcl`](synth.tcl) elaborates and synthesizes any RTL module or synthesis wrapper from [`../rtl/mpm.f`](../rtl/mpm.f) in memory, applies an OOC clock constraint on `clk`, and emits utilization and timing reports.
 
 ### Direct Vivado Batch Usage
 
@@ -60,7 +60,3 @@ Multi-port designs with `PORTS >= 16` exceed physical FPGA I/O pin counts if syn
 - [`lvt_memory_syn_pipelined.sv`](lvt_memory_syn_pipelined.sv): Wraps `lvt_memory_pipelined`
 - [`xor_bram_memory_pipelined_syn.sv`](xor_bram_memory_pipelined_syn.sv): Wraps `xor_bram_memory_pipelined` (exposes `USE_XPM`)
 - [`xor_distributed_memory_syn.sv`](xor_distributed_memory_syn.sv): Wraps `xor_distributed_memory`
-
-## Legacy GUI Project (`syn.xpr`)
-
-[`syn.xpr`](syn.xpr) is kept for interactive Vivado IDE inspection and targets Artix-7 (`xc7a200tiffg1156-1L`) by default. Prefer [`synth.tcl`](synth.tcl) / `make synth` for scripted benchmarking, `USE_XPM=1` sweeps, and UltraScale+ (`xcvu47p-fsvh2892-3-e`) builds.

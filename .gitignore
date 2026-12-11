@@ -29,10 +29,7 @@ fusesoc.conf
 *.bcf
 
 # Vivado generated files
-syn/syn.cache/
-syn/syn.hw/
-syn/syn.runs/
-syn/syn.sim/
+*.xpr
 syn/out/
 .Xil/
 *.jou
