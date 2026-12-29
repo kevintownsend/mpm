@@ -4,6 +4,8 @@
 
 Parameterized multi-port memory architectures in SystemVerilog using bidirectional XOR banks and Live Value Tables (LVT), targeting FPGA block RAM (BRAM) and distributed LUT RAM primitives.
 
+> **Development continues in [`xor-lvt-mpm`](https://github.com/kevintownsend/xor-lvt-mpm).** This repository stays as the companion to the FPGA '26 paper. The code as published is under the [`fpga26`](https://github.com/kevintownsend/mpm/tree/fpga26) tag; `main` also includes bug fixes made after publication.
+
 ## FPGA '26 Publication & Synthesis Highlights
 
 This repository accompanies the ACM/SIGDA FPGA '26 paper:
